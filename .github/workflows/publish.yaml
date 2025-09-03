@@ -8,7 +8,7 @@ on:
 jobs:
   release:
     name: Release
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout the repository
         uses: actions/checkout@v4
@@ -32,5 +32,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         if: ${{ github.event_name == 'release' }}
         with:
-          files: ${{ github.workspace }}/custom_components/${{ steps.information.outputs.name }}/${{ steps.information.outputs.name }}.zip
+          files: ${{ github.workspace }}/custom_components/${{ 
+            steps.information.outputs.name }}/${{ steps.information.outputs.name
+            }}.zip
           tag_name: ${{ github.event.release.tag_name }}
